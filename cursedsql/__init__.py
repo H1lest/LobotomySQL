@@ -41,6 +41,7 @@ class PrimeNumbersData:
         self._fast_mode = fast_mode
         self._serialized = not (serialized_bytes is None and serialized_bytesio is None)
         self._make_head = make_head
+        self._version: int = 0
         c = 3
 
         if serialized_bytes is None: c -= 1
@@ -74,10 +75,13 @@ class PrimeNumbersData:
             self._payload.seek(0)
             return
 
+        self._version = int.from_bytes(self._payload.read(4))
 
     def _read_bytes_head(self):
         if not self._payload[0:2] == (0).to_bytes(2):
             return
+
+        self._version = int.from_bytes(self._payload[2:7])
 
     @staticmethod
     def deserialize(data: bytes) -> bytes:
