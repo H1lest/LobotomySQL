@@ -129,7 +129,6 @@ class PrimeNumbersData:
 
     @staticmethod
     def deserialize_fast(data: bytes) -> bytes:
-        # noinspection unsupported-operator
         if not type(data) == bytes: raise TypeError(f"bytes expected, but got {str(type(data))}")
         ret = b""
 
